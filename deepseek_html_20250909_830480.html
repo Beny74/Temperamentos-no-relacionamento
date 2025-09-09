@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperamentos no Relacionamento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-suave: #f8d7da;
+            --azul-claro: #d1ecf1;
+            --lilas: #e2d9f3;
+            --bege: #faf3e0;
+            --roxo: #6f42c1;
+            --rosa: #d63384;
+            --azul: #0dcaf0;
+            --verde: #198754;
+            --cinza-escuro: #343a40;
+            --cinza-claro: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--cinza-escuro);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background: linear-gradient(135deg, var(--rosa-suave) 0%, var(--lilas) 100%);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--roxo);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--cinza-escuro);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--roxo);
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--roxo);
+            cursor: pointer;
+        }
+        
+        /* Seções Gerais */
+        section {
+            padding: 60px 0;
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--roxo);
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--cinza-escuro);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Home */
+        #home {
+            background: linear-gradient(135deg, var(--rosa-suave) 0%, var(--lilas) 100%);
+            padding: 100px 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        #home.active {
+            display: flex;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--roxo);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--cinza-escuro);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--roxo);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--rosa);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Temperamentos */
+        .temperament-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .temperament-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            text-align: center;
+            padding: 25px;
+        }
+        
+        .temperament-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .temperament-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .coleric { color: #dc3545; }
+        .sanguine { color: #fd7e14; }
+        .melancholic { color: #6f42c1; }
+        .phlegmatic { color: #20c997; }
+        
+        .temperament-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .temperament-card p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        /* Combinações */
+        .combination-selector {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .selector-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .selector-item {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .selector-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background-color: var(--cinza-claro);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .combination-result {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        .combination-result.active {
+            display: block;
+        }
+        
+        .compatibility-chart {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .compatibility-meter {
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+        
+        .meter-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--roxo);
+        }
+        
+        /* Exercícios */
+        .exercise-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .exercise-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+        }
+        
+        .exercise-card h3 {
+            margin-bottom: 15px;
+            color: var(--roxo);
+        }
+        
+        .exercise-card p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .exercise-response {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .exercise-response.active {
+            display: block;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 15px;
+            min-height: 150px;
+        }
+        
+        /* Premium */
+        #premium {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--lilas) 100%);
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--roxo);
+            z-index: 1;
+        }
+        
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--roxo);
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--roxo);
+            margin-bottom: 20px;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pricing-features li i {
+            color: var(--verde);
+            margin-right: 10px;
+        }
+        
+        /* Sobre */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--roxo);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        
+        .creator-info {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .creator-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--lilas);
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--roxo);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .contact-btn:hover {
+            background-color: var(--rosa);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--roxo);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .combination-selector, .combination-result {
+                padding: 20px;
+            }
+            
+            .selector-row {
+                flex-direction: column;
+            }
+            
+            .selector-item {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .temperament-cards, .exercise-cards, .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart" style="color: #d63384; font-size: 2rem;"></i>
+                    <h1>Temperamentos no Relacionamento</h1>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Início</a></li>
+                        <li><a href="#temperaments" class="nav-link">Temperamentos</a></li>
+                        <li><a href="#exercises" class="nav-link">Exercícios</a></li>
+                        <li><a href="#premium" class="nav-link">Premium</a></li>
+                        <li><a href="#about" class="nav-link">Sobre</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home -->
+    <section id="home" class="active">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Descubra como os temperamentos influenciam seu relacionamento</h2>
+                <p>Compreenda melhor suas combinações de temperamentos e transforme seu relacionamento com conhecimento e exercícios práticos.</p>
+                <a href="#temperaments" class="btn">Começar Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temperamentos -->
+    <section id="temperaments">
+        <div class="container">
+            <div class="section-title">
+                <h2>Conheça os Temperamentos</h2>
+                <p>Descubra as características dos quatro temperamentos principais e como eles se manifestam nos relacionamentos.</p>
+            </div>
+            
+            <div class="temperament-cards">
+                <div class="temperament-card">
+                    <div class="temperament-icon">
+                        <i class="fas fa-fire coleric"></i>
+                    </div>
+                    <h3>Colérico</h3>
+                    <p>Decidido, orientado para objetivos, líder nato. Pode ser impulsivo e impaciente.</p>
+                    <a href="#" class="btn">Saiba Mais</a>
+                </div>
+                
+                <div class="temperament-card">
+                    <div class="temperament-icon">
+                        <i class="fas fa-smile sanguine"></i>
+                    </div>
+                    <h3>Sanguíneo</h3>
+                    <p>Entusiasta, comunicativo, animado. Pode ser disperso e emotivo.</p>
+                    <a href="#" class="btn">Saiba Mais</a>
+                </div>
+                
+                <div class="temperament-card">
+                    <div class="temperament-icon">
+                        <i class="fas fa-brain melancholic"></i>
+                    </div>
+                    <h3>Melancólico</h3>
+                    <p>Analítico, detalhista, perfeccionista. Pode ser crítico e pessimista.</p>
+                    <a href="#" class="btn">Saiba Mais</a>
+                </div>
+                
+                <div class="temperament-card">
+                    <div class="temperament-icon">
+                        <i class="fas fa-water phlegmatic"></i>
+                    </div>
+                    <h3>Fleumático</h3>
+                    <p>Calmo, paciente, diplomata. Pode ser indeciso e resistente a mudanças.</p>
+                    <a href="#" class="btn">Saiba Mais</a>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>Combinações de Temperamentos</h2>
+                <p>Selecione seu temperamento e o do seu parceiro para descobrir como vocês se complementam.</p>
+            </div>
+            
+            <div class="combination-selector">
+                <div class="selector-row">
+                    <div class="selector-item">
+                        <label for="user-temperament">Seu Temperamento</label>
+                        <select id="user-temperament">
+                            <option value="">Selecione...</option>
+                            <option value="coleric">Colérico</option>
+                            <option value="sanguine">Sanguíneo</option>
+                            <option value="melancholic">Melancólico</option>
+                            <option value="phlegmatic">Fleumático</option>
+                        </select>
+                    </div>
+                    
+                    <div class="selector-item">
+                        <label for="partner-temperament">Temperamento do Parceiro</label>
+                        <select id="partner-temperament">
+                            <option value="">Selecione...</option>
+                            <option value="coleric">Colérico</option>
+                            <option value="sanguine">Sanguíneo</option>
+                            <option value="melancholic">Melancólico</option>
+                            <option value="phlegmatic">Fleumático</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="analyze-btn" class="btn">Analisar Combinação</button>
+            </div>
+            
+            <div class="combination-result">
+                <h3>Análise da Combinação: <span id="combination-title"></span></h3>
+                
+                <div class="compatibility-chart">
+                    <div class="compatibility-meter">
+                        <svg width="200" height="200" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#eee" stroke-width="10"/>
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#6f42c1" stroke-width="10" 
+                                    stroke-dasharray="565.48" stroke-dashoffset="565.48" id="compatibility-circle"/>
+                        </svg>
+                        <div class="meter-value">75%</div>
+                    </div>
+                </div>
+                
+                <h4>Pontos Fortes</h4>
+                <ul>
+                    <li>Complementariedade nas tomadas de decisão</li>
+                    <li>Equilíbrio entre ação e reflexão</li>
+                    <li>Capacidade de resolver problemas de forma eficiente</li>
+                </ul>
+                
+                <h4>Pontos de Atenção</h4>
+                <ul>
+                    <li>Comunicação precisa ser trabalhada</li>
+                    <li>Respeitar os diferentes ritmos de cada um</li>
+                    <li>Gerenciar expectativas sobre o relacionamento</li>
+                </ul>
+                
+                <h4>Dicas Práticas</h4>
+                <ul>
+                    <li>Estabeleçam momentos para diálogos profundos</li>
+                    <li>Celebrem as pequenas conquistas do relacionamento</li>
+                    <li>Respeitem o espaço e o tempo um do outro</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercícios -->
+    <section id="exercises">
+        <div class="container">
+            <div class="section-title">
+                <h2>Exercícios e Reflexões</h2>
+                <p>Pratique exercícios que ajudarão a fortalecer seu relacionamento com base no conhecimento dos temperamentos.</p>
+            </div>
+            
+            <div class="exercise-cards">
+                <div class="exercise-card">
+                    <h3>Diálogo dos Temperamentos</h3>
+                    <p>Um exercício para entender como vocês reagem diferentemente às mesmas situações.</p>
+                    <button class="btn start-exercise">Iniciar Exercício</button>
+                    
+                    <div class="exercise-response">
+                        <p>O que você descobriu sobre você e seu parceiro(a) ao fazer este exercício?</p>
+                        <textarea placeholder="Digite suas reflexões aqui..."></textarea>
+                        <button class="btn save-response">Salvar Resposta</button>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <h3>Mapa de Necessidades</h3>
+                    <p>Identifique e compartilhe suas principais necessidades no relacionamento.</p>
+                    <button class="btn start-exercise">Iniciar Exercício</button>
+                    
+                    <div class="exercise-response">
+                        <p>O que você descobriu sobre você e seu parceiro(a) ao fazer este exercício?</p>
+                        <textarea placeholder="Digite suas reflexões aqui..."></textarea>
+                        <button class="btn save-response">Salvar Resposta</button>
+                    </div>
+                </div>
+                
+                <div class="exercise-card">
+                    <h3>Linguagens do Amor</h3>
+                    <p>Descubra como vocês preferem dar e receber amor no relacionamento.</p>
+                    <button class="btn start-exercise">Iniciar Exercício</button>
+                    
+                    <div class="exercise-response">
+                        <p>O que você descobriu sobre você e seu parceiro(a) ao fazer este exercício?</p>
+                        <textarea placeholder="Digite suas reflexões aqui..."></textarea>
+                        <button class="btn save-response">Salvar Resposta</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium -->
+    <section id="premium">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upgrade Premium</h2>
+                <p>Desbloqueie todo o potencial do aplicativo com recursos exclusivos para transformar seu relacionamento.</p>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Plano Básico</h3>
+                        <div class="price">Grátis</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Teste de temperamento básico</li>
+                        <li><i class="fas fa-check"></i> Análise simples de compatibilidade</li>
+                        <li><i class="fas fa-check"></i> 3 exercícios básicos</li>
+                        <li><i class="fas fa-times"></i> Conselheiro amoroso (chatbot)</li>
+                        <li><i class="fas fa-times"></i> Relatório avançado de compatibilidade</li>
+                        <li><i class="fas fa-times"></i> Exercícios exclusivos</li>
+                    </ul>
+                    <button class="btn">Plano Atual</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <h3>Plano Premium</h3>
+                        <div class="price">$10 <span>/mês</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Teste de temperamento completo</li>
+                        <li><i class="fas fa-check"></i> Análise detalhada de compatibilidade</li>
+                        <li><i class="fas fa-check"></i> Todos os exercícios liberados</li>
+                        <li><i class="fas fa-check"></i> Conselheiro amoroso (chatbot)</li>
+                        <li><i class="fas fa-check"></i> Relatório avançado de compatibilidade</li>
+                        <li><i class="fas fa-check"></i> Exercícios exclusivos</li>
+                    </ul>
+                    <button class="btn">Fazer Upgrade</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sobre o Projeto</h2>
+                <p>Conheça a motivação por trás do Temperamentos no Relacionamento</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nosso Propósito</h3>
+                    <p>O Temperamentos no Relacionamento nasceu da necessidade de ajudar casais a se entenderem melhor através do conhecimento dos temperamentos.</p>
+                    <p>Acreditamos que quando compreendemos nossas próprias tendências naturais e as do nosso parceiro, podemos construir relacionamentos mais saudáveis e satisfatórios.</p>
+                    <p>Nossa missão é oferecer ferramentas práticas e acessíveis para que casais possam desenvolver uma comunicação mais eficaz e uma conexão mais profunda.</p>
+                </div>
+                
+                <div class="creator-info">
+                    <img src="https://placehold.co/150x150/6f42c1/white?text=B" alt="Beny" class="creator-image">
+                    <h3>Beny</h3>
+                    <p>Terapeuta e Mentor em Relacionamentos</p>
+                    <p>Com mais de 10 anos de experiência ajudando casais, Beny criou este aplicativo para tornar o conhecimento sobre temperamentos acessível a todos.</p>
+                    
+                    <div class="contact-buttons">
+                        <a href="#" class="contact-btn">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="mailto:contato@temperamentos.com" class="contact-btn">
+                            <i class="fas fa-envelope"></i> E-mail
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-heart" style="color: #f8d7da; font-size: 2rem;"></i>
+                    <h1>Temperamentos no Relacionamento</h1>
+                </div>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                
+                <p>&copy; 2023 Temperamentos no Relacionamento. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegação entre seções
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    
+                    // Esconder todas as seções
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Mostrar a seção alvo
+                    document.querySelector(targetId).classList.add('active');
+                    
+                    // Atualizar link ativo
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll suave para a seção
+                    if(targetId !== '#home') {
+                        document.querySelector(targetId).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Botão de análise de combinação
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const combinationResult = document.querySelector('.combination-result');
+            
+            analyzeBtn.addEventListener('click', function() {
+                const userTemperament = document.getElementById('user-temperament').value;
+                const partnerTemperament = document.getElementById('partner-temperament').value;
+                
+                if(userTemperament && partnerTemperament) {
+                    const temperamentNames = {
+                        'coleric': 'Colérico',
+                        'sanguine': 'Sanguíneo',
+                        'melancholic': 'Melancólico',
+                        'phlegmatic': 'Fleumático'
+                    };
+                    
+                    document.getElementById('combination-title').textContent = 
+                        `${temperamentNames[userTemperament]} + ${temperamentNames[partnerTemperament]}`;
+                    
+                    combinationResult.classList.add('active');
+                    
+                    // Animação do medidor de compatibilidade
+                    const compCircle = document.getElementById('compatibility-circle');
+                    const compValue = document.querySelector('.meter-value');
+                    let offset = 565.48;
+                    let targetOffset = 565.48 * (1 - 0.75); // 75% de compatibilidade
+                    let currentOffset = offset;
+                    let value = 0;
+                    
+                    const animateMeter = setInterval(() => {
+                        if(currentOffset <= targetOffset) {
+                            clearInterval(animateMeter);
+                            return;
+                        }
+                        
+                        currentOffset -= 5;
+                        value += 0.66;
+                        
+                        compCircle.style.strokeDashoffset = currentOffset;
+                        compValue.textContent = `${Math.round(value)}%`;
+                    }, 10);
+                }
+            });
+            
+            // Botões de exercícios
+            const exerciseButtons = document.querySelectorAll('.start-exercise');
+            
+            exerciseButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const responseSection = this.nextElementSibling;
+                    responseSection.classList.toggle('active');
+                    
+                    if(responseSection.classList.contains('active')) {
+                        this.textContent = 'Ocultar Exercício';
+                    } else {
+                        this.textContent = 'Iniciar Exercício';
+                    }
+                });
+            });
+            
+            // Botões de salvar resposta
+            const saveButtons = document.querySelectorAll('.save-response');
+            
+            saveButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Resposta salva com sucesso! Você pode acessá-la na sua área do usuário.');
+                });
+            });
+            
+            // Menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Ajustar menu para mobile
+            function adjustMenu() {
+                if(window.innerWidth <= 768) {
+                    nav.style.display = 'none';
+                    mobileMenuBtn.style.display = 'block';
+                } else {
+                    nav.style.display = 'flex';
+                    mobileMenuBtn.style.display = 'none';
+                }
+            }
+            
+            window.addEventListener('resize', adjustMenu);
+            adjustMenu();
+        });
+    </script>
+</body>
+</html>
